@@ -1,6 +1,6 @@
 # 课程答题辅助用户脚本（雨课堂 / 智慧树）
 
-本仓库提供面向脚本管理器（ScriptCat 脚本猫 / Tampermonkey）的开源用户脚本、通用题库数据模型（`schemaVersion: 2`）、Excel 可编辑 UTF-8 CSV 模板与零依赖本地转换/构建工具。
+这是一套面向**「手头已有对应课程题库，但不想自己手动逐题点选与翻页」**场景的本地自动化答题方案。本仓库提供面向脚本管理器（ScriptCat 脚本猫 / Tampermonkey）的开源用户脚本、通用题库数据模型（`schemaVersion: 2`）、Excel 可编辑 UTF-8 CSV 模板与零依赖本地转换/构建工具。
 
 | 平台 | 脚本文件 | 版本 | 支持的平台路由 |
 |---|---|---|---|
@@ -23,11 +23,32 @@
 
 ---
 
+## 如何与自己的 AI Agent 配合使用
+
+如果你平时使用本地 AI Agent（如 Codex、Claude Code、Antigravity、Cursor 等），可以把本仓库直接交给它，让 Agent 承担最耗时的**题库整理、脚本适配与回归验证**工作：
+
+1. **整理与清洗本地题库（把零散材料变成标准表）**
+   - 本仓库不内置通用 OCR 或 Word/PDF 解析；但你可以让自己的 Agent 把本地合法获取的 Word / TXT / Markdown / 表格材料按 `templates/question-bank.template.csv` 的列格式整理成 UTF-8 CSV，输出到 `local-banks/`。
+   - 再让 Agent 运行 `node scripts/csv-to-bank.mjs`，根据报错行号自动排查缺失选项、无效答案字母、重复题和同题干答案冲突，直到 0 错误、0 冲突。
+2. **本地打包与回归自检**
+   - 让 Agent 执行 `node scripts/build-with-bank.mjs` 生成单文件内置版到 `dist/`（可按需附带课程预绑定参数），并在每次修改或换题库后运行 `node --check` 与 `node tests/run-tests.mjs` 做无提交本地回归验证。
+3. **排查页面改版与适配新DOM结构**
+   - 如果平台前端改版，或你所在的学校子域 / 课程页面导致脚本提示「未能识别题目 / 提交按钮 / 灰块」，可以把助手报错信息和**脱敏后的局部 DOM 片段**发给 Agent，让它对照本仓库源码定位失效的选择器或状态分支，并在 `tests/run-tests.mjs` 补一条对应的本地模拟回归测试。
+4. **按同一架构扩展功能或新平台**
+   - 可以让 Agent 复用仓库现有的「课程与题库隔离 + `schemaVersion: 2` 严格匹配器 + 本地内存测试框架」，继续补齐如雨课堂乱序连续作答或适配其他网课平台。
+
+> **与 Agent 协作的安全边界建议**：
+> - 明确要求 Agent **不要把真实题库、原始文档、截图、账号凭证或 `dist/` 产物提交到公开 Git 仓库**（保持放入 `.gitignore` 忽略目录）；
+> - **不要绕过平台安全核验/验证码**，涉及页面改动先跑本地模拟测试，再由本人在真实课程页面先点「试匹配」和单题无提交确认。
+
+---
+
 ## 目录结构
 
 ```text
 .
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── templates/
 │   ├── question-bank.template.csv   # UTF-8(BOM) Excel 可编辑 CSV 模板（纯虚构示例）
