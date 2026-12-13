@@ -1,0 +1,26 @@
+# 本地构建产物与用户自备题库（禁止提交到远端）
+dist/
+local-banks/
+
+# 原始文档、导出压缩包、截图、页面抓取与调试产物
+*.docx
+*.doc
+*.pdf
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
+page-structure*.txt
+exported-script-inspection*.txt
+ocr-speed-test.*
+*-备份.user.js
+*backup*.user.js
+
+# 本地环境与系统文件
+.ocr-venv/
+.venv/
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

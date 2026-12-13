@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "title": "雨课堂通用题库示例（纯虚构占位，含可选章节与原题号）",
+  "questions": [
+    {
+      "type": "single",
+      "question": "示例课程：下列哪一项用于演示雨课堂单选题匹配？",
+      "options": {
+        "A": "虚构选项甲",
+        "B": "虚构选项乙",
+        "C": "虚构选项丙"
+      },
+      "answers": [
+        "虚构选项甲"
+      ],
+      "chapter": 1,
+      "number": 1,
+      "answerLetters": [
+        "A"
+      ]
+    },
+    {
+      "type": "multiple",
+      "question": "示例课程：下列哪些项用于演示雨课堂多选题匹配？",
+      "options": {
+        "A": "虚构多选一",
+        "B": "虚构多选二",
+        "C": "虚构多选三"
+      },
+      "answers": [
+        "虚构多选一",
+        "虚构多选二"
+      ],
+      "chapter": 1,
+      "number": 2,
+      "answerLetters": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "type": "judgement",
+      "question": "示例课程：这是一道用于演示雨课堂判断题匹配的占位题。",
+      "options": {
+        "A": "对",
+        "B": "错"
+      },
+      "answers": [
+        "对"
+      ],
+      "answerBoolean": true,
+      "chapter": 1,
+      "number": 3
+    }
+  ]
+}

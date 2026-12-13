@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "title": "通用题库示例（纯虚构占位，不含任何真实课程题库）",
+  "questions": [
+    {
+      "type": "single",
+      "question": "示例课程：下列哪一项用于演示单选题数据结构？",
+      "options": {
+        "A": "虚构选项甲",
+        "B": "虚构选项乙",
+        "C": "虚构选项丙",
+        "D": "虚构选项丁"
+      },
+      "answers": [
+        "虚构选项甲"
+      ],
+      "chapter": 1,
+      "number": 1,
+      "answerLetters": [
+        "A"
+      ]
+    },
+    {
+      "type": "multiple",
+      "question": "示例课程：下列哪些项用于演示多选题数据结构？",
+      "options": {
+        "A": "虚构多选一",
+        "B": "虚构多选二",
+        "C": "虚构多选三",
+        "D": "虚构多选四"
+      },
+      "answers": [
+        "虚构多选一",
+        "虚构多选三"
+      ],
+      "chapter": 1,
+      "number": 2,
+      "answerLetters": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "type": "judgement",
+      "question": "示例课程：判断题在模板中可以填写“对”或“错”。",
+      "options": {
+        "A": "对",
+        "B": "错"
+      },
+      "answers": [
+        "对"
+      ],
+      "answerBoolean": true,
+      "chapter": 1,
+      "number": 3
+    }
+  ]
+}
